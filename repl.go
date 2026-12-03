@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/fatih/color"
 	"github.com/wkktoria/pokedexcli/internal/pokeapi"
 )
 
@@ -52,7 +53,7 @@ func startRepl(cfg *config) {
 
 			command, ok := cfg.commands[input[0]]
 			if !ok {
-				fmt.Println("Unknown command")
+				color.Red("Unknown command")
 				continue
 			}
 

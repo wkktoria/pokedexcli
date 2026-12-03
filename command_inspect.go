@@ -1,11 +1,15 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/fatih/color"
+)
 
 func commandInspect(cfg *config, arg string) error {
 	details, ok := cfg.pokedex[arg]
 	if !ok {
-		fmt.Println("you have not caught that pokemon")
+		color.Red("you have not caught that pokemon")
 		return nil
 	}
 

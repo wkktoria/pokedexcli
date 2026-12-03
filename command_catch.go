@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand"
 
+	"github.com/fatih/color"
 	"github.com/wkktoria/pokedexcli/internal/pokeapi"
 )
 
@@ -20,11 +21,11 @@ func commandCatch(cfg *config, arg string) error {
 	success := float64(chance) < successRate
 
 	if success {
-		fmt.Printf("%s was caught!\n", response.Name)
+		color.Green("%s was caught!\n", response.Name)
 		cfg.pokedex[response.Name] = response
 		fmt.Println("You may now inspect it with the inspect command.")
 	} else {
-		fmt.Printf("%s escaped!\n", response.Name)
+		color.Red("%s escaped!\n", response.Name)
 	}
 
 	return nil
